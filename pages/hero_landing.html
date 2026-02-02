@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harshitha A - Developer Portfolio</title>
+    <meta name="description" content="Professional developer portfolio showcasing frontend excellence and digital craftsmanship" />
+    <link rel="stylesheet" href="../css/main.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        /* Custom Styles from Bolt Project */
+        :root {
+            --primary: #00d9ff;
+            --secondary: #7b2cbf;
+            --accent: #ff006e;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif; /* Updated Font */
+            background-color: #000000; /* Deep Black for Space */
+        }
+
+        /* Gradient Text */
+        .text-gradient-rich {
+            background: linear-gradient(to right, #00d9ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(15, 15, 35, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden antialiased selection:bg-accent selection:text-white">
+    
+    <canvas id="cosmos" class="fixed top-0 left-0 w-full h-full z-0 pointer-events-none"></canvas>
+    
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-400 bg-black/20 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="hero_landing.html" class="text-2xl font-bold text-gradient-rich hover:scale-105 transition-transform duration-300 tracking-tight">
+                        Harshitha
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-10">
+                        <a href="hero_landing.html" class="text-white hover:text-[#00d9ff] transition-colors font-medium">Home</a>
+                        <a href="about_deep_dive.html" class="text-gray-300 hover:text-[#00d9ff] transition-colors font-medium">About</a>
+                        <a href="skills_galaxy.html" class="text-gray-300 hover:text-[#00d9ff] transition-colors font-medium">Skills</a>
+                        <a href="project_showcase.html" class="text-gray-300 hover:text-[#00d9ff] transition-colors font-medium">Projects</a>
+                        <a href="contact_portal.html" class="px-5 py-2.5 rounded-full border border-[#00d9ff]/50 text-[#00d9ff] hover:bg-[#00d9ff] hover:text-black transition-all font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-[#00d9ff] focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 backdrop-blur-md border-t border-white/10 absolute top-20 left-0 right-0 p-4">
+            <div class="flex flex-col space-y-4">
+                <a href="hero_landing.html" class="text-white hover:text-[#00d9ff] font-medium block px-3 py-2">Home</a>
+                <a href="about_deep_dive.html" class="text-gray-300 hover:text-[#00d9ff] font-medium block px-3 py-2">About</a>
+                <a href="skills_galaxy.html" class="text-gray-300 hover:text-[#00d9ff] font-medium block px-3 py-2">Skills</a>
+                <a href="project_showcase.html" class="text-gray-300 hover:text-[#00d9ff] font-medium block px-3 py-2">Projects</a>
+                <a href="contact_portal.html" class="text-[#00d9ff] font-medium block px-3 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 z-10">
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            
+           
+            
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-bold mb-8 tracking-tight animate-fade-in">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">Harshitha A</span>
+                <div class="block mt-4 text-3xl sm:text-4xl lg:text-5xl h-[1.3em] font-mono">
+                    <span class="text-[#00d9ff]">&lt;</span>
+                    <span id="typing-text" class="text-transparent bg-clip-text bg-gradient-to-r from-[#00d9ff] to-[#ff006e]"></span>
+                    <span class="cursor-blink text-[#00d9ff]">/&gt;</span>
+                </div>
+            </h1>
+            
+            <p class="text-lg sm:text-xl lg:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed font-light animate-slide-up">
+                Building intelligent systems that learn, adapt, and transform data into actionable insights.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 w-full sm:w-auto animate-scale-in">
+                <a href="project_showcase.html" class="px-8 py-4 bg-[#00d9ff] hover:bg-[#00d9ff]/80 text-black rounded-xl font-bold text-lg transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(0,217,255,0.4)] flex items-center justify-center gap-3">
+                    View Projects <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="contact_portal.html" class="px-8 py-4 glass-card hover:bg-white/10 text-white rounded-xl font-semibold text-lg transition-all duration-300 hover:scale-105 flex items-center justify-center gap-3">
+                    Let's Connect <i class="fas fa-paper-plane"></i>
+                </a>
+            </div>
+
+            <div class="mt-16 flex gap-8 animate-fade-in">
+                <a href="https://github.com/Harshitha-14-A" target="_blank" class="text-gray-400 hover:text-white hover:scale-125 transition-all duration-300"><i class="fab fa-github text-3xl"></i></a>
+                <a href="https://www.linkedin.com/in/harshitha1427" target="_blank" class="text-gray-400 hover:text-[#0077b5] hover:scale-125 transition-all duration-300"><i class="fab fa-linkedin text-3xl"></i></a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-10">
+                <div class="glass-card rounded-2xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 group">
+                    <h3 class="text-4xl font-bold text-[#00d9ff] mb-2">7+</h3>
+                    <p class="text-gray-400">Projects</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 group">
+                    <h3 class="text-4xl font-bold text-[#7b2cbf] mb-2">8.81</h3>
+                    <p class="text-gray-400">CGPA</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 group">
+                    <h3 class="text-4xl font-bold text-[#ff006e] mb-2">3+</h3>
+                    <p class="text-gray-400">Certificates</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center hover:-translate-y-2 transition-transform duration-300 group">
+                    <h3 class="text-4xl font-bold text-white mb-2">5+</h3>
+                    <p class="text-gray-400">Tech Stack</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-20 bg-black/70 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
+                    Core Technologies & Skills
+                </h2>
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    Proficient in modern programming languages and development tools
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-12 items-center justify-items-center">
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">Python</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">C</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">HTML</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">CSS</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">JavaScript</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">MongoDB</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">SQL</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" class="w-16 h-16 sm:w-20 sm:h-20" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">VS Code</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=64&h=64&auto=format&fit=crop" alt="Excel" class="w-16 h-16 sm:w-20 sm:h-20 rounded" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">Excel</span>
+                </div>
+                <div class="flex flex-col items-center space-y-3">
+                    <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=64&h=64&auto=format&fit=crop" alt="Anaconda" class="w-16 h-16 sm:w-20 sm:h-20 rounded" loading="lazy" />
+                    <span class="text-sm sm:text-base text-gray-300">Anaconda</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="mt-12 py-24 bg-black/80 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 space-y-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl sm:text-5xl font-bold text-white mb-4">
+                    Recent <span class="text-gradient">Certifications</span>
+                </h2>
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    Continuously expanding knowledge through industry-recognized certifications
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="bg-[#2a2a2a] border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-brain text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">AI Certification</h3>
+                            <p class="text-gray-400 text-sm">NoviTech - 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">Artificial Intelligence and Machine Learning fundamentals</p>
+                </div>
+                
+                <div class="bg-[#2a2a2a] border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-success/20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-success text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">MongoDB Certification</h3>
+                            <p class="text-gray-400 text-sm">Global Certification - 2025</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">Database design and management with MongoDB</p>
+                </div>
+                
+                <div class="bg-[#2a2a2a] border border-white/10 rounded-2xl p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-warning/20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-chart-bar text-warning text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Data Analytics</h3>
+                            <p class="text-gray-400 text-sm">NoviTech - 2024</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm">Data analysis and visualization techniques</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-primary border-t border-surface/30 py-8 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-text-secondary text-sm mb-4 md:mb-0">
+                    © 2025 Harshitha A. Crafted with passion and precision.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="about_deep_dive.html" class="text-text-secondary hover:text-accent transition-colors duration-300 text-sm">About</a>
+                    <a href="project_showcase.html" class="text-text-secondary hover:text-accent transition-colors duration-300 text-sm">Projects</a>
+                    <a href="contact_portal.html" class="text-text-secondary hover:text-accent transition-colors duration-300 text-sm">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = mobileMenuButton.querySelector('i');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-times');
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.querySelector('.progress-indicator');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled / (document.body.scrollHeight - window.innerHeight);
+            
+            // Update progress bar
+            progressBar.style.width = `${rate * 100}%`;
+            
+            // Update navbar opacity
+            if (scrolled > 50) {
+                navbar.classList.add('bg-primary/95');
+                navbar.classList.remove('bg-primary/80');
+            } else {
+                navbar.classList.add('bg-primary/80');
+                navbar.classList.remove('bg-primary/95');
+            }
+        });
+        
+        // --- Typewriter Animation Logic ---
+        const roles = ["Python Developer", "Frontend Developer", "Backend Developer", "ML Engineer", "AI Expert"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseBetween = 2000;
+        const textElement = document.getElementById('typing-text');
+        
+        function type() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? deletingSpeed : typingSpeed;
+            
+            if (!isDeleting && charIndex === currentRole.length) {
+                typeSpeed = pauseBetween;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(type, typeSpeed);
+        }
+        
+        // Start typing on load
+        document.addEventListener('DOMContentLoaded', type);
+        
+        // --- End Typewriter Logic ---
+        
+        // Particle animation
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: 0, y: 0 };
+        
+        // Set canvas size
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Particle class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                
+                // Mouse interaction
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 100) {
+                    const force = (100 - distance) / 100;
+                    this.vx += dx * force * 0.001;
+                    this.vy += dy * force * 0.001;
+                }
+                
+                // Boundary check
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                
+                // Keep particles in bounds
+                this.x = Math.max(0, Math.min(canvas.width, this.x));
+                this.y = Math.max(0, Math.min(canvas.height, this.y));
+            }
+            
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(108, 99, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+        
+        // Initialize particles
+        function initParticles() {
+            const particleCount = window.innerWidth < 768 ? 30 : 60;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        initParticles();
+        
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // Draw connections
+            particles.forEach((particle, i) => {
+                particles.slice(i + 1).forEach(otherParticle => {
+                    const dx = particle.x - otherParticle.x;
+                    const dy = particle.y - otherParticle.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particle.x, particle.y);
+                        ctx.lineTo(otherParticle.x, otherParticle.y);
+                        ctx.strokeStyle = `rgba(108, 99, 255, ${0.1 * (1 - distance / 100)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        // Mouse tracking
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        
+        // Touch support for mobile
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        });
+        
+        // Gradient morphing effect
+        const gradientText = document.querySelector('.gradient-morph');
+        let hue = 0;
+        
+        function morphGradient() {
+            hue = (hue + 1) % 360;
+            const color1 = `hsl(${hue}, 70%, 60%)`;
+            const color2 = `hsl(${(hue + 60) % 360}, 70%, 60%)`;
+            gradientText.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+            gradientText.style.webkitBackgroundClip = 'text';
+            gradientText.style.backgroundClip = 'text';
+        }
+        
+        setInterval(morphGradient, 100);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.group').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+
+
+
+
+    <script>
+        class CosmosEngine {
+            constructor() {
+                this.canvas = document.getElementById('cosmos');
+                this.ctx = this.canvas.getContext('2d');
+                this.stars = [];
+                this.meteors = [];
+                this.nebulaClouds = [];
+
+                this.resize();
+                this.initStars();
+                this.initNebulaClouds();
+
+                window.addEventListener('resize', () => this.resize());
+                this.animate();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            initStars() {
+                const starCount = Math.floor((this.canvas.width * this.canvas.height) / 1500);
+                for (let i = 0; i < starCount; i++) {
+                    this.stars.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: Math.random() * 2,
+                        opacity: Math.random(),
+                        twinkleSpeed: 0.001 + Math.random() * 0.003,
+                        brightness: Math.random()
+                    });
+                }
+            }
+
+            initNebulaClouds() {
+                for (let i = 0; i < 8; i++) {
+                    this.nebulaClouds.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: 100 + Math.random() * 300,
+                        opacity: 0.1 + Math.random() * 0.2,
+                        color: Math.random() > 0.5 ? '255, 0, 110' : '112, 0, 255'
+                    });
+                }
+            }
+
+            createMeteor() {
+                const startX = Math.random() * this.canvas.width;
+                const startY = -100;
+                const angle = Math.PI / 4 + (Math.random() - 0.5) * 0.2;
+                
+                this.meteors.push({
+                    x: startX,
+                    y: startY,
+                    length: 100 + Math.random() * 100,
+                    speed: 15 + Math.random() * 10,
+                    angle: angle,
+                    opacity: 1,
+                    thickness: 1 + Math.random() * 2
+                });
+            }
+
+            drawNebula() {
+                this.nebulaClouds.forEach(cloud => {
+                    const gradient = this.ctx.createRadialGradient(
+                        cloud.x, cloud.y, 0,
+                        cloud.x, cloud.y, cloud.size
+                    );
+                    gradient.addColorStop(0, `rgba(${cloud.color}, ${cloud.opacity})`);
+                    gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    
+                    this.ctx.fillStyle = gradient;
+                    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                    
+                    cloud.x += (Math.random() - 0.5) * 0.2;
+                    cloud.y += (Math.random() - 0.5) * 0.2;
+                });
+            }
+
+            drawStars() {
+                this.stars.forEach(star => {
+                    star.brightness += star.twinkleSpeed;
+                    const opacity = 0.5 + Math.sin(star.brightness) * 0.5;
+                    
+                    this.ctx.fillStyle = `rgba(255, 255, 255, ${opacity * star.opacity})`;
+                    this.ctx.beginPath();
+                    this.ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    this.ctx.fill();
+                });
+            }
+
+            drawMeteors() {
+                this.meteors.forEach((meteor, index) => {
+                    meteor.x += Math.cos(meteor.angle) * meteor.speed;
+                    meteor.y += Math.sin(meteor.angle) * meteor.speed;
+                    meteor.opacity -= 0.01;
+
+                    if (meteor.opacity <= 0) {
+                        this.meteors.splice(index, 1);
+                        return;
+                    }
+
+                    const endX = meteor.x - Math.cos(meteor.angle) * meteor.length;
+                    const endY = meteor.y - Math.sin(meteor.angle) * meteor.length;
+
+                    const gradient = this.ctx.createLinearGradient(meteor.x, meteor.y, endX, endY);
+                    gradient.addColorStop(0, `rgba(255, 255, 255, 0)`);
+                    gradient.addColorStop(0.1, `rgba(200, 220, 255, ${meteor.opacity * 0.3})`);
+                    gradient.addColorStop(0.5, `rgba(255, 255, 255, ${meteor.opacity * 0.8})`);
+                    gradient.addColorStop(1, `rgba(255, 255, 255, ${meteor.opacity})`);
+
+                    this.ctx.strokeStyle = gradient;
+                    this.ctx.lineWidth = meteor.thickness;
+                    this.ctx.lineCap = 'round';
+                    
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(meteor.x, meteor.y);
+                    this.ctx.lineTo(endX, endY);
+                    this.ctx.stroke();
+
+                    // Meteor Glow
+                    const glowGradient = this.ctx.createRadialGradient(endX, endY, 0, endX, endY, meteor.thickness * 5);
+                    glowGradient.addColorStop(0, `rgba(255, 255, 255, ${meteor.opacity * 0.6})`);
+                    glowGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    this.ctx.fillStyle = glowGradient;
+                    this.ctx.fillRect(endX - meteor.thickness * 5, endY - meteor.thickness * 5, meteor.thickness * 10, meteor.thickness * 10);
+                });
+            }
+
+            animate() {
+                this.ctx.fillStyle = '#000000';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+                this.drawNebula();
+                this.drawStars();
+                this.drawMeteors();
+
+                if (Math.random() < 0.02) {
+                    this.createMeteor();
+                }
+
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        // Initialize Cosmos Engine
+        new CosmosEngine();
+
+ 
+    </script>
+</body>
+</html>
